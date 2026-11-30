@@ -1,4 +1,4 @@
-﻿## Project Title:
+## Project Title:
 AI Inventory and Sales Forecasting System
 
 ## Team information:
@@ -21,16 +21,16 @@ Team Leader ID: 11230321272
 
 ## Features:
 
-- ≡ƒöÉ Authentication with Owner and Staff roles
-- ≡ƒ¢Æ Product, category and supplier management
-- ≡ƒÆ░ Sales and purchase recording with automatic stock updates
-- ≡ƒôè Dashboard with sales charts and low-stock alerts
-- ≡ƒôê Demand forecasting (next 7 to 30 days)
-- ΓÜá∩╕Å Stock-out risk and reorder recommendations
-- ≡ƒñû AI assistant for explanations and questions (OpenAI API)
-- ≡ƒôæ Sales reports (best-selling and slow-moving products)
+- 🔐 Authentication with Owner and Staff roles
+- 🛒 Product, category and supplier management
+- 💰 Sales and purchase recording with automatic stock updates
+- 📊 Dashboard with sales charts and low-stock alerts
+- 📈 Demand forecasting (next 7 to 30 days)
+- ⚠️ Stock-out risk and reorder recommendations
+- 🤖 AI assistant for explanations and questions (OpenAI API)
+- 📑 Sales reports (best-selling and slow-moving products)
 
-## ≡ƒ¢á∩╕Å Technology Stack
+## 🛠️ Technology Stack
 
 | Layer | Technology |
 |-------|------------|
@@ -43,7 +43,7 @@ Team Leader ID: 11230321272
 
 **Stack:** PERN (PostgreSQL, Express, React, Node) + Python + OpenAI API
 
-## ≡ƒÅù∩╕Å System Architecture
+## 🏗️ System Architecture
 
 ```
 React Frontend  ->  Node.js / Express API  ->  PostgreSQL
@@ -52,85 +52,85 @@ React Frontend  ->  Node.js / Express API  ->  PostgreSQL
                           +->  OpenAI API (AI advice and chat)
 ```
 
-**Workflow:** Sales data ΓåÆ Forecast model ΓåÆ Risk and reorder calculation ΓåÆ AI explanation ΓåÆ Dashboard
+**Workflow:** Sales data → Forecast model → Risk and reorder calculation → AI explanation → Dashboard
 
-## ≡ƒôü Repository Structure
+## 📁 Repository Structure
 
 ```
 ai-inventory-forecasting/
-Γö£ΓöÇΓöÇ README.md
-Γö£ΓöÇΓöÇ .gitignore
-Γö£ΓöÇΓöÇ .env.example
-Γö£ΓöÇΓöÇ docker-compose.yml                
-Γöé
-Γö£ΓöÇΓöÇ docs/
-Γöé   Γö£ΓöÇΓöÇ proposal/                     Project proposal
-Γöé   Γö£ΓöÇΓöÇ srs/                          SRS document
-Γöé   Γö£ΓöÇΓöÇ diagrams/                     Use case, ER, architecture diagrams
-Γöé   Γö£ΓöÇΓöÇ api/                          API documentation / Postman collection
-Γöé   Γö£ΓöÇΓöÇ team/                         Team information sheet, meeting notes
-Γöé   ΓööΓöÇΓöÇ planning/                     Weekly plan and progress notes
-Γöé
-Γö£ΓöÇΓöÇ frontend/                         React.js application
-Γöé   Γö£ΓöÇΓöÇ public/
-Γöé   Γö£ΓöÇΓöÇ src/
-Γöé   Γöé   Γö£ΓöÇΓöÇ assets/                   Images, icons
-Γöé   Γöé   Γö£ΓöÇΓöÇ components/               Reusable UI (Navbar, Table, Chart, Card)
-Γöé   Γöé   Γö£ΓöÇΓöÇ pages/                    Login, Dashboard, Products, Sales,
-Γöé   Γöé   Γöé                             Purchases, Forecast, Reports, AIChat, Users
-Γöé   Γöé   Γö£ΓöÇΓöÇ layouts/                  AuthLayout, MainLayout
-Γöé   Γöé   Γö£ΓöÇΓöÇ routes/                   Route config and protected routes
-Γöé   Γöé   Γö£ΓöÇΓöÇ context/                  Auth and app state
-Γöé   Γöé   Γö£ΓöÇΓöÇ hooks/                    Custom hooks
-Γöé   Γöé   Γö£ΓöÇΓöÇ services/                 API calls (axios) to the backend
-Γöé   Γöé   Γö£ΓöÇΓöÇ utils/                    Helpers and formatters
-Γöé   Γöé   Γö£ΓöÇΓöÇ App.jsx
-Γöé   Γöé   ΓööΓöÇΓöÇ main.jsx
-Γöé   Γö£ΓöÇΓöÇ package.json
-Γöé   Γö£ΓöÇΓöÇ tailwind.config.js
-Γöé   ΓööΓöÇΓöÇ .env.example
-Γöé
-Γö£ΓöÇΓöÇ backend/                          Node.js (Express) REST API
-Γöé   Γö£ΓöÇΓöÇ src/
-Γöé   Γöé   Γö£ΓöÇΓöÇ config/                   DB connection, environment settings
-Γöé   Γöé   Γö£ΓöÇΓöÇ routes/                   auth, products, sales, purchases,
-Γöé   Γöé   Γöé                             suppliers, forecast, reports, ai, users
-Γöé   Γöé   Γö£ΓöÇΓöÇ controllers/              Request handling for each route
-Γöé   Γöé   Γö£ΓöÇΓöÇ services/                 Business logic (stock, sales, reports)
-Γöé   Γöé   Γöé   ΓööΓöÇΓöÇ ai/                   aiService.js, prompts/ (OpenAI calls)
-Γöé   Γöé   Γö£ΓöÇΓöÇ models/                   Database queries / models
-Γöé   Γöé   Γö£ΓöÇΓöÇ middleware/               JWT auth, role check, validation, errors
-Γöé   Γöé   Γö£ΓöÇΓöÇ jobs/                     Scheduled nightly forecast job
-Γöé   Γöé   Γö£ΓöÇΓöÇ utils/                    Logger, response helpers
-Γöé   Γöé   Γö£ΓöÇΓöÇ app.js                    Express app setup
-Γöé   Γöé   ΓööΓöÇΓöÇ server.js                 Server entry point
-Γöé   Γö£ΓöÇΓöÇ tests/                        API and unit tests
-Γöé   Γö£ΓöÇΓöÇ package.json
-Γöé   ΓööΓöÇΓöÇ .env.example
-Γöé
-Γö£ΓöÇΓöÇ forecasting-service/              Python forecasting module
-Γöé   Γö£ΓöÇΓöÇ app/
-Γöé   Γöé   Γö£ΓöÇΓöÇ main.py                   FastAPI entry point
-Γöé   Γöé   Γö£ΓöÇΓöÇ forecast.py               Moving average / Prophet models
-Γöé   Γöé   Γö£ΓöÇΓöÇ risk.py                   Days of stock left, risk, reorder quantity
-Γöé   Γöé   Γö£ΓöÇΓöÇ db.py                     Reads sales, saves forecasts
-Γöé   Γöé   ΓööΓöÇΓöÇ config.py
-Γöé   Γö£ΓöÇΓöÇ scripts/
-Γöé   Γöé   ΓööΓöÇΓöÇ generate_demo_data.py     Creates synthetic sales data
-Γöé   Γö£ΓöÇΓöÇ notebooks/                    Model experiments (optional)
-Γöé   Γö£ΓöÇΓöÇ tests/
-Γöé   Γö£ΓöÇΓöÇ requirements.txt
-Γöé   ΓööΓöÇΓöÇ .env.example
-Γöé
-Γö£ΓöÇΓöÇ database/
-Γöé   Γö£ΓöÇΓöÇ schema.sql                    All CREATE TABLE statements
-Γöé   Γö£ΓöÇΓöÇ seed.sql                      Demo categories, products, suppliers
-Γöé   Γö£ΓöÇΓöÇ migrations/                   Versioned schema changes
-Γöé   ΓööΓöÇΓöÇ er-diagram.png
-Γöé
-ΓööΓöÇΓöÇ .github/
-    Γö£ΓöÇΓöÇ workflows/ci.yml              Lint and tests on every push / PR
-    ΓööΓöÇΓöÇ pull_request_template.md
+├── README.md
+├── .gitignore
+├── .env.example
+├── docker-compose.yml                
+│
+├── docs/
+│   ├── proposal/                     Project proposal
+│   ├── srs/                          SRS document
+│   ├── diagrams/                     Use case, ER, architecture diagrams
+│   ├── api/                          API documentation / Postman collection
+│   ├── team/                         Team information sheet, meeting notes
+│   └── planning/                     Weekly plan and progress notes
+│
+├── frontend/                         React.js application
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/                   Images, icons
+│   │   ├── components/               Reusable UI (Navbar, Table, Chart, Card)
+│   │   ├── pages/                    Login, Dashboard, Products, Sales,
+│   │   │                             Purchases, Forecast, Reports, AIChat, Users
+│   │   ├── layouts/                  AuthLayout, MainLayout
+│   │   ├── routes/                   Route config and protected routes
+│   │   ├── context/                  Auth and app state
+│   │   ├── hooks/                    Custom hooks
+│   │   ├── services/                 API calls (axios) to the backend
+│   │   ├── utils/                    Helpers and formatters
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── package.json
+│   ├── tailwind.config.js
+│   └── .env.example
+│
+├── backend/                          Node.js (Express) REST API
+│   ├── src/
+│   │   ├── config/                   DB connection, environment settings
+│   │   ├── routes/                   auth, products, sales, purchases,
+│   │   │                             suppliers, forecast, reports, ai, users
+│   │   ├── controllers/              Request handling for each route
+│   │   ├── services/                 Business logic (stock, sales, reports)
+│   │   │   └── ai/                   aiService.js, prompts/ (OpenAI calls)
+│   │   ├── models/                   Database queries / models
+│   │   ├── middleware/               JWT auth, role check, validation, errors
+│   │   ├── jobs/                     Scheduled nightly forecast job
+│   │   ├── utils/                    Logger, response helpers
+│   │   ├── app.js                    Express app setup
+│   │   └── server.js                 Server entry point
+│   ├── tests/                        API and unit tests
+│   ├── package.json
+│   └── .env.example
+│
+├── forecasting-service/              Python forecasting module
+│   ├── app/
+│   │   ├── main.py                   FastAPI entry point
+│   │   ├── forecast.py               Moving average / Prophet models
+│   │   ├── risk.py                   Days of stock left, risk, reorder quantity
+│   │   ├── db.py                     Reads sales, saves forecasts
+│   │   └── config.py
+│   ├── scripts/
+│   │   └── generate_demo_data.py     Creates synthetic sales data
+│   ├── notebooks/                    Model experiments (optional)
+│   ├── tests/
+│   ├── requirements.txt
+│   └── .env.example
+│
+├── database/
+│   ├── schema.sql                    All CREATE TABLE statements
+│   ├── seed.sql                      Demo categories, products, suppliers
+│   ├── migrations/                   Versioned schema changes
+│   └── er-diagram.png
+│
+└── .github/
+    ├── workflows/ci.yml              Lint and tests on every push / PR
+    └── pull_request_template.md
 ```
 
 ### Folder Overview
