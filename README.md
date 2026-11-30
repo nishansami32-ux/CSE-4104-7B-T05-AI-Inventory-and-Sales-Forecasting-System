@@ -2,7 +2,7 @@
 
 **AI inventory, POS and demand forecasting for shops, showrooms and small companies.**
 
-Veltory is a complete, multi-tenant inventory operating system: products and expiry batches, barcode POS with PDF receipts, supplier purchasing, multi-branch transfers, profit and dead-stock analytics, an AI assistant that reads your live stock, and a weekly AI briefing. It is bilingual (English / বাংলা), works in dark or light mode, and the POS keeps selling when the internet drops.
+Veltory is a complete, multi-tenant inventory operating system: products and expiry batches, barcode POS with PDF receipts, supplier purchasing, multi-branch transfers, profit and dead-stock analytics, an AI assistant that reads your live stock, and a weekly AI briefing. It is bilingual (English / à¦¬à¦¾à¦‚à¦²à¦¾), works in dark or light mode, and the POS keeps selling when the internet drops.
 
 ---
 
@@ -31,22 +31,22 @@ Veltory is a complete, multi-tenant inventory operating system: products and exp
 ## 2. Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│  React SPA  ·  Vite + Tailwind + Recharts + lucide          │
-│  POS · products · suppliers · branches · reports · AI chat  │
-└───────────────────────────┬─────────────────────────────────┘
-                            │ REST + JWT
-┌───────────────────────────▼─────────────────────────────────┐
-│  Express API  ·  Node.js                                    │
-│  auth · sales engine · stock/batches · reports · AI · jobs  │
-│  PDFKit invoices · Nodemailer / Twilio · webhook intake     │
-└───────┬───────────────────┬───────────────────┬─────────────┘
-        │                   │                   │
-┌───────▼────────┐  ┌───────▼────────┐  ┌───────▼────────────┐
-│ PostgreSQL 16  │  │ Python FastAPI │  │ OpenAI (optional)  │
-│ multi-tenant   │  │ Holt-Winters   │  │ chat + narratives  │
-│ schema + seed  │  │ forecast       │  │                    │
-└────────────────┘  └────────────────┘  └────────────────────┘
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  React SPA  Â·  Vite + Tailwind + Recharts + lucide          â”‚
+â”‚  POS Â· products Â· suppliers Â· branches Â· reports Â· AI chat  â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                            â”‚ REST + JWT
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Express API  Â·  Node.js                                    â”‚
+â”‚  auth Â· sales engine Â· stock/batches Â· reports Â· AI Â· jobs  â”‚
+â”‚  PDFKit invoices Â· Nodemailer / Twilio Â· webhook intake     â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+        â”‚                   â”‚                   â”‚
+â”Œâ”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚ PostgreSQL 16  â”‚  â”‚ Python FastAPI â”‚  â”‚ OpenAI (optional)  â”‚
+â”‚ multi-tenant   â”‚  â”‚ Holt-Winters   â”‚  â”‚ chat + narratives  â”‚
+â”‚ schema + seed  â”‚  â”‚ forecast       â”‚  â”‚                    â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 Every table carries `company_id`; every API query is scoped to the JWT's company. Stock is tracked company-wide in `products.stock_qty` and per branch in `product_batches`. Sales consume batches FIFO by expiry date.
@@ -57,34 +57,34 @@ Every table carries `company_id`; every API query is scoped to the JWT's company
 
 ```
 Default Project/
-├─ frontend/                 React SPA (Vite)
-│  ├─ public/                logo.svg, favicon, manifest, service worker
-│  └─ src/
-│     ├─ components/         Layout, charts, scanner, modal, cards…
-│     ├─ context/            Auth, Theme, I18n providers
-│     ├─ i18n/               en.js, bn.js
-│     ├─ lib/                API client + offline queue, hooks, formatters
-│     └─ pages/              Login, Register, Dashboard, Products, POS,
-│                            Suppliers, Branches, Reports, Assistant,
-│                            Activity, Settings
-├─ backend/                  Express API
-│  ├─ .env.example
-│  └─ src/
-│     ├─ routes/             auth, company, products, sales, suppliers,
-│     │                      branches, reports, ai, ops, integrations, jobs
-│     ├─ services/           sales engine, AI, forecast proxy, invoices,
-│     │                      notifications, reports, snapshot, activity
-│     ├─ middleware/         JWT auth, RBAC, errors
-│     └─ scripts/            setup-db.js
-├─ forecasting/              Python FastAPI service
-│  ├─ app.py                 /health, /forecast
-│  ├─ model.py               Holt-Winters + fallback
-│  └─ requirements.txt
-├─ db/
-│  ├─ schema.sql             full PostgreSQL schema
-│  └─ seed.sql               demo company, products, 70 days of sales
-├─ docker-compose.yml        Postgres 16 with auto schema + seed
-└─ package.json              root scripts
+â”œâ”€ frontend/                 React SPA (Vite)
+â”‚  â”œâ”€ public/                logo.svg, favicon, manifest, service worker
+â”‚  â””â”€ src/
+â”‚     â”œâ”€ components/         Layout, charts, scanner, modal, cardsâ€¦
+â”‚     â”œâ”€ context/            Auth, Theme, I18n providers
+â”‚     â”œâ”€ i18n/               en.js, bn.js
+â”‚     â”œâ”€ lib/                API client + offline queue, hooks, formatters
+â”‚     â””â”€ pages/              Login, Register, Dashboard, Products, POS,
+â”‚                            Suppliers, Branches, Reports, Assistant,
+â”‚                            Activity, Settings
+â”œâ”€ backend/                  Express API
+â”‚  â”œâ”€ .env.example
+â”‚  â””â”€ src/
+â”‚     â”œâ”€ routes/             auth, company, products, sales, suppliers,
+â”‚     â”‚                      branches, reports, ai, ops, integrations, jobs
+â”‚     â”œâ”€ services/           sales engine, AI, forecast proxy, invoices,
+â”‚     â”‚                      notifications, reports, snapshot, activity
+â”‚     â”œâ”€ middleware/         JWT auth, RBAC, errors
+â”‚     â””â”€ scripts/            setup-db.js
+â”œâ”€ forecasting/              Python FastAPI service
+â”‚  â”œâ”€ app.py                 /health, /forecast
+â”‚  â”œâ”€ model.py               Holt-Winters + fallback
+â”‚  â””â”€ requirements.txt
+â”œâ”€ db/
+â”‚  â”œâ”€ schema.sql             full PostgreSQL schema
+â”‚  â””â”€ seed.sql               demo company, products, 70 days of sales
+â”œâ”€ docker-compose.yml        Postgres 16 with auto schema + seed
+â””â”€ package.json              root scripts
 ```
 
 ---
@@ -95,7 +95,7 @@ Default Project/
 
 - Node.js **18+** (tested on Node 26)
 - PostgreSQL **14+** (or Docker)
-- Python **3.10–3.13** *(optional — only for the Python forecasting service)*
+- Python **3.10â€“3.13** *(optional â€” only for the Python forecasting service)*
 
 ### Windows PowerShell
 
@@ -127,7 +127,7 @@ npm.cmd run dev
 
 Open **http://localhost:5173**.
 
-**Open from other devices on the same Wi-Fi:** use the machine's LAN address instead, e.g. **http://192.168.1.6:5173**. Set `frontend/.env` → `VITE_API_URL=http://192.168.1.6:4000/api` and `backend/.env` → `CLIENT_URL=http://localhost:5173,http://192.168.1.6:5173`, then restart `npm run dev`. Windows Firewall must allow Node.js inbound. The camera scanner needs HTTPS or localhost; manual barcode entry works over LAN HTTP. For access from anywhere on the internet, deploy as described in §12 and share the Vercel URL.
+**Open from other devices on the same Wi-Fi:** use the machine's LAN address instead, e.g. **http://192.168.1.6:5173**. Set `frontend/.env` â†’ `VITE_API_URL=http://192.168.1.6:4000/api` and `backend/.env` â†’ `CLIENT_URL=http://localhost:5173,http://192.168.1.6:5173`, then restart `npm run dev`. Windows Firewall must allow Node.js inbound. The camera scanner needs HTTPS or localhost; manual barcode entry works over LAN HTTP. For access from anywhere on the internet, deploy as described in Â§12 and share the Vercel URL.
 
 > If `npm` fails with `npm.ps1 cannot be loaded because running scripts is disabled`, use `npm.cmd` (as above) or run once:
 > `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
@@ -169,7 +169,7 @@ The API calls `http://localhost:8000/forecast`. If the service is down, it autom
 | Admin | `admin@veltory.app` | `Admin@123` |
 | Staff | `staff@veltory.app` | `Staff@123` |
 
-The seed creates **Veltory Demo Store** with 2 branches, 3 suppliers, 16 products, 70 days of sales history, expiring batches, dead stock and a pending transfer — enough to make every chart and AI answer meaningful.
+The seed creates **Veltory Demo Store** with 2 branches, 3 suppliers, 16 products, 70 days of sales history, expiring batches, dead stock and a pending transfer â€” enough to make every chart and AI answer meaningful.
 
 ---
 
@@ -184,14 +184,14 @@ The seed creates **Veltory Demo Store** with 2 branches, 3 suppliers, 16 product
 | `CLIENT_URL` | Allowed CORS origin(s), comma-separated | `http://localhost:5173` |
 | `DATABASE_URL` | PostgreSQL connection string | `postgres://veltory:veltory@localhost:5432/veltory` |
 | `PGSSL` | `true` when the DB requires SSL (most hosted DBs) | `false` |
-| `JWT_SECRET` | Token signing secret — change before deploying | dev value |
+| `JWT_SECRET` | Token signing secret â€” change before deploying | dev value |
 | `JWT_EXPIRES` | Session lifetime | `7d` |
 | `FORECAST_SERVICE_URL` | Python service base URL | `http://localhost:8000` |
-| `OPENAI_API_KEY` | Enables OpenAI chat/narratives | empty → rules |
+| `OPENAI_API_KEY` | Enables OpenAI chat/narratives | empty â†’ rules |
 | `OPENAI_MODEL` | Model name | `gpt-4o-mini` |
 | `FACEBOOK_APP_ID` / `FACEBOOK_APP_SECRET` | Facebook login | empty |
-| `SMTP_*`, `MAIL_FROM` | Email delivery | empty → outbox |
-| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM` | WhatsApp delivery | empty → outbox |
+| `SMTP_*`, `MAIL_FROM` | Email delivery | empty â†’ outbox |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM` | WhatsApp delivery | empty â†’ outbox |
 | `JOB_SECRET` | Auth header for the weekly report job | `dev-job-secret` |
 
 `frontend/.env` (optional):
@@ -201,18 +201,18 @@ The seed creates **Veltory Demo Store** with 2 branches, 3 suppliers, 16 product
 | `VITE_API_URL` | API base, e.g. `https://veltory-api.onrender.com/api` (defaults to `http://localhost:4000/api`) |
 | `VITE_FACEBOOK_APP_ID` | Enables the Facebook login button |
 
-Email/WhatsApp without credentials is not an error: messages are written to the notification outbox and shown in **Settings → Recent notifications**.
+Email/WhatsApp without credentials is not an error: messages are written to the notification outbox and shown in **Settings â†’ Recent notifications**.
 
 ---
 
 ## 6. How the AI works
 
-- **Chat assistant** — reads a live snapshot (stock, low stock, expiry, top sellers, dead stock, margins, catalogue) and answers with OpenAI when `OPENAI_API_KEY` is set. Without a key, a deterministic rules engine answers the same questions. The UI labels the source (`OpenAI` or `On-device rules`).
-- **Weekly report** — computes revenue, profit, orders, units, stock value, restock priorities, expiring batches and dead stock, then writes a narrative (OpenAI or template) and stores it in `reports`.
-- **Expiry discounts** — discount tiers based on days left (e.g. steeper discounts as expiry approaches); shown on the dashboard and reports.
-- **Dead stock** — capital tied up in products with no sale in 60 days.
-- **Demand forecast** — daily units from the stock ledger → Python Holt-Winters (weekly seasonality) → suggested order quantity. Node fallback keeps it working without Python.
-- **Voice** — browser Web Speech API; language follows the selected UI language (`en-US` / `bn-BD`).
+- **Chat assistant** â€” reads a live snapshot (stock, low stock, expiry, top sellers, dead stock, margins, catalogue) and answers with OpenAI when `OPENAI_API_KEY` is set. Without a key, a deterministic rules engine answers the same questions. The UI labels the source (`OpenAI` or `On-device rules`).
+- **Weekly report** â€” computes revenue, profit, orders, units, stock value, restock priorities, expiring batches and dead stock, then writes a narrative (OpenAI or template) and stores it in `reports`.
+- **Expiry discounts** â€” discount tiers based on days left (e.g. steeper discounts as expiry approaches); shown on the dashboard and reports.
+- **Dead stock** â€” capital tied up in products with no sale in 60 days.
+- **Demand forecast** â€” daily units from the stock ledger â†’ Python Holt-Winters (weekly seasonality) â†’ suggested order quantity. Node fallback keeps it working without Python.
+- **Voice** â€” browser Web Speech API; language follows the selected UI language (`en-US` / `bn-BD`).
 
 ---
 
@@ -245,7 +245,7 @@ Base URL: `http://localhost:4000/api`. All routes except auth, health and the st
 | `GET /suppliers/reorder/suggestions` | Low-stock reorder plan |
 | `GET /suppliers/purchase-orders/list` | Purchase orders |
 | `POST /suppliers/purchase-orders` | Create PO |
-| `PATCH /suppliers/purchase-orders/:id/receive` | Receive PO → stock + batches |
+| `PATCH /suppliers/purchase-orders/:id/receive` | Receive PO â†’ stock + batches |
 | `GET/POST /branches` | Branches |
 | `GET/POST /transfers` | Stock transfers |
 | `PATCH /transfers/:id/complete` | Move batches between branches |
@@ -294,7 +294,7 @@ curl -X POST http://localhost:4000/api/sales \
 
 ## 8. Connect an online store
 
-1. Sign in as **admin** → **Settings → Connect your selling websites** → **Add integration**.
+1. Sign in as **admin** â†’ **Settings â†’ Connect your selling websites** â†’ **Add integration**.
 2. Choose a name and channel (`Shopify`, `WooCommerce`, `Custom`).
 3. Copy the generated **webhook URL** and **API key**. Treat the URL as a secret.
 4. POST orders to it:
@@ -330,7 +330,7 @@ Rules:
 
 - `sku` matches the product SKU or barcode (case-insensitive).
 - Unknown SKUs return **400** with the list of missing SKUs.
-- `externalId` makes the call idempotent per integration — retries do not double-sell.
+- `externalId` makes the call idempotent per integration â€” retries do not double-sell.
 - Stock and batches are consumed FIFO by expiry, and the activity log records the channel as `online`.
 - In Shopify/WooCommerce, call this URL from an order-created webhook and map line items to SKUs.
 
@@ -347,10 +347,10 @@ curl -X POST https://your-api.onrender.com/api/jobs/weekly-report \
 
 The job builds a report per company and emails active admins (or queues the message in the outbox when SMTP is not configured).
 
-- **Render Cron Job** — schedule `0 8 * * 1`, command:
+- **Render Cron Job** â€” schedule `0 8 * * 1`, command:
   `curl -X POST https://your-api.onrender.com/api/jobs/weekly-report -H "x-job-secret: $JOB_SECRET"`
-- **GitHub Actions** — run the same `curl` on a `schedule` trigger.
-- **Manual** — the **Generate report** button in Reports calls the authenticated endpoint.
+- **GitHub Actions** â€” run the same `curl` on a `schedule` trigger.
+- **Manual** â€” the **Generate report** button in Reports calls the authenticated endpoint.
 
 ---
 
@@ -368,13 +368,13 @@ The job builds a report per company and emails active admins (or queues the mess
 
 | Capability | Admin | Staff |
 | --- | :---: | :---: |
-| Dashboard, reports, AI assistant, activity | ✅ | ✅ |
-| Sell in POS, view products | ✅ | ✅ |
-| Add/edit/archive products, adjust stock | ✅ | ✅ |
-| Create transfers, complete transfers | ✅ | ✅ |
-| Suppliers, purchase orders, receiving | ✅ | 👁 view only |
-| Company settings, team, integrations, test notifications | ✅ | 👁 view only |
-| Create/cancel branches | ✅ | 👁 view only |
+| Dashboard, reports, AI assistant, activity | âœ… | âœ… |
+| Sell in POS, view products | âœ… | âœ… |
+| Add/edit/archive products, adjust stock | âœ… | âœ… |
+| Create transfers, complete transfers | âœ… | âœ… |
+| Suppliers, purchase orders, receiving | âœ… | ðŸ‘ view only |
+| Company settings, team, integrations, test notifications | âœ… | ðŸ‘ view only |
+| Create/cancel branches | âœ… | ðŸ‘ view only |
 
 Admins cannot demote or deactivate their own account.
 
@@ -382,18 +382,18 @@ Admins cannot demote or deactivate their own account.
 
 ## 12. Deployment
 
-### Frontend → Vercel
+### Frontend â†’ Vercel
 
 1. Push the repo to GitHub.
-2. Vercel → **Add New Project** → import the repo.
+2. Vercel â†’ **Add New Project** â†’ import the repo.
 3. **Root Directory**: `frontend`
-4. Framework preset: **Vite** · Build: `npm run build` · Output: `dist`
+4. Framework preset: **Vite** Â· Build: `npm run build` Â· Output: `dist`
 5. Environment variable:
    - `VITE_API_URL=https://your-api.onrender.com/api`
    - optional `VITE_FACEBOOK_APP_ID`
 6. Deploy. `frontend/vercel.json` rewrites unknown paths to `index.html` so React Router works on refresh.
 
-### Database → Render PostgreSQL
+### Database â†’ Render PostgreSQL
 
 1. Create a PostgreSQL instance and copy the **external** connection string.
 2. From your machine, apply the schema and demo data:
@@ -406,7 +406,7 @@ npm.cmd --prefix backend run db:setup
 
 Use `npm.cmd --prefix backend run db:schema` if you want the schema **without** demo data. For production, remove the demo company afterwards or start from an empty database.
 
-### API → Render Web Service
+### API â†’ Render Web Service
 
 - Root directory: `backend`
 - Build command: `npm install`
@@ -421,7 +421,7 @@ Use `npm.cmd --prefix backend run db:schema` if you want the schema **without** 
   - `FORECAST_SERVICE_URL=https://your-forecast.onrender.com`
   - optional: `OPENAI_API_KEY`, SMTP, Twilio, Facebook
 
-### Forecasting → Render Web Service
+### Forecasting â†’ Render Web Service
 
 - Root directory: `forecasting`
 - Build command: `pip install -r requirements.txt`
@@ -464,9 +464,9 @@ Use `http://localhost:5173` or HTTPS, allow camera permission, and close other a
 Set both `FACEBOOK_APP_ID` and `FACEBOOK_APP_SECRET` on the API, and `VITE_FACEBOOK_APP_ID` for the frontend. Facebook requires a valid HTTPS domain in the app dashboard.
 
 **Python install fails on a very new Python version**
-`statsmodels` may not have wheels for Python 3.14/3.15 yet. Use Python 3.12, or skip the service — the Node fallback produces forecasts automatically.
+`statsmodels` may not have wheels for Python 3.14/3.15 yet. Use Python 3.12, or skip the service â€” the Node fallback produces forecasts automatically.
 
-**`npm run build` fails with “Application Control policy has blocked … rollup.win32-x64-msvc.node”**
+**`npm run build` fails with â€œApplication Control policy has blocked â€¦ rollup.win32-x64-msvc.nodeâ€**
 Some managed Windows machines block native `.node` binaries. Dev mode still works (Vite uses esbuild). To build locally, either allow that file in your organization policy, build on Vercel/CI, or swap Rollup for its WASM build:
 
 ```json
@@ -499,12 +499,12 @@ The demo seed may not have run. Run `npm.cmd run db:setup`, then sign in as the 
 
 ## 15. Brand assets
 
-Veltory's brand identity — the navy-to-green ascending-arrow **V**, the **Veltory** wordmark and the tagline *"Intelligent Inventory. Smarter Business."* — is included as the original PNG artwork (transparent backgrounds):
+Veltory's brand identity â€” the navy-to-green ascending-arrow **V**, the **Veltory** wordmark and the tagline *"Intelligent Inventory. Smarter Business."* â€” is included as the original PNG artwork (transparent backgrounds):
 
-- `frontend/public/logo-mark.png` — the mark (sidebar, auth screens)
-- `frontend/public/logo-wordmark.png` — full lockup with tagline (social `og:image`)
-- `frontend/public/logo.png` — 512×512 square icon (loading screen, PWA)
-- `frontend/public/favicon.png` — browser tab icon
+- `frontend/public/logo-mark.png` â€” the mark (sidebar, auth screens)
+- `frontend/public/logo-wordmark.png` â€” full lockup with tagline (social `og:image`)
+- `frontend/public/logo.png` â€” 512Ã—512 square icon (loading screen, PWA)
+- `frontend/public/favicon.png` â€” browser tab icon
 
 SVG recreations (`logo.svg`, `logo-wordmark.svg`, `favicon.svg`) remain as lightweight fallbacks. The wordmark inside `src/components/Logo.jsx` uses live text so it stays readable in both dark and light mode; the mark image itself comes from your supplied artwork. The original source files are also kept in `design/assets/`.
 
@@ -526,3 +526,7 @@ SVG recreations (`logo.svg`, `logo-wordmark.svg`, `favicon.svg`) remain as light
 ---
 
 Built for shops that cannot afford to guess.
+
+---
+
+## Project Title: AI Inventory and Sales Forecasting System  ## Team information:  Team name: CSE4104-7B-T05   Section: 7B  Team Leader Name: Nishan Sami  Team Leader ID: 11230321272  ## Member List:  | Name | ID | |------|----| | Fahima Sultana Sakiya  | 11230321254 | | Avishek Banerjee Joy | 11230321263 | | Nishan Sami | 11230321272 | | Sathi Bayragi | 11230321303 |  ## Features:  - ≡ƒöÉ Authentication with Owner and Staff roles - ≡ƒ¢Æ Product, category and supplier management - ≡ƒÆ░ Sales and purchase recording with automatic stock updates - ≡ƒôè Dashboard with sales charts and low-stock alerts - ≡ƒôê Demand forecasting (next 7 to 30 days) - ΓÜá∩╕Å Stock-out risk and reorder recommendations - ≡ƒñû AI assistant for explanations and questions (OpenAI API) - ≡ƒôæ Sales reports (best-selling and slow-moving products)  ## ≡ƒ¢á∩╕Å Technology Stack  | Layer | Technology | |-------|------------| | Frontend | React.js, Tailwind CSS, Recharts | | Backend | Node.js, Express.js | | Database | PostgreSQL | | Forecasting | Python (pandas, Prophet / statsmodels) | | AI | OpenAI API | | Tools | GitHub, Postman, Draw.io, Vercel / Render |  **Stack:** PERN (PostgreSQL, Express, React, Node) + Python + OpenAI API  ## ≡ƒÅù∩╕Å System Architecture  ``` React Frontend  ->  Node.js / Express API  ->  PostgreSQL | +->  Python Forecasting Service +->  OpenAI API (AI advice and chat) ```  **Workflow:** Sales data ΓåÆ Forecast model ΓåÆ Risk and reorder calculation ΓåÆ AI explanation ΓåÆ Dashboard  ## ≡ƒôü Repository Structure  ``` ai-inventory-forecasting/ Γö£ΓöÇΓöÇ README.md Γö£ΓöÇΓöÇ .gitignore Γö£ΓöÇΓöÇ .env.example Γö£ΓöÇΓöÇ docker-compose.yml                 Γöé Γö£ΓöÇΓöÇ docs/ Γöé   Γö£ΓöÇΓöÇ proposal/                     Project proposal Γöé   Γö£ΓöÇΓöÇ srs/                          SRS document Γöé   Γö£ΓöÇΓöÇ diagrams/                     Use case, ER, architecture diagrams Γöé   Γö£ΓöÇΓöÇ api/                          API documentation / Postman collection Γöé   Γö£ΓöÇΓöÇ team/                         Team information sheet, meeting notes Γöé   ΓööΓöÇΓöÇ planning/                     Weekly plan and progress notes Γöé Γö£ΓöÇΓöÇ frontend/                         React.js application Γöé   Γö£ΓöÇΓöÇ public/ Γöé   Γö£ΓöÇΓöÇ src/ Γöé   Γöé   Γö£ΓöÇΓöÇ assets/                   Images, icons Γöé   Γöé   Γö£ΓöÇΓöÇ components/               Reusable UI (Navbar, Table, Chart, Card) Γöé   Γöé   Γö£ΓöÇΓöÇ pages/                    Login, Dashboard, Products, Sales, Γöé   Γöé   Γöé                             Purchases, Forecast, Reports, AIChat, Users Γöé   Γöé   Γö£ΓöÇΓöÇ layouts/                  AuthLayout, MainLayout Γöé   Γöé   Γö£ΓöÇΓöÇ routes/                   Route config and protected routes Γöé   Γöé   Γö£ΓöÇΓöÇ context/                  Auth and app state Γöé   Γöé   Γö£ΓöÇΓöÇ hooks/                    Custom hooks Γöé   Γöé   Γö£ΓöÇΓöÇ services/                 API calls (axios) to the backend Γöé   Γöé   Γö£ΓöÇΓöÇ utils/                    Helpers and formatters Γöé   Γöé   Γö£ΓöÇΓöÇ App.jsx Γöé   Γöé   ΓööΓöÇΓöÇ main.jsx Γöé   Γö£ΓöÇΓöÇ package.json Γöé   Γö£ΓöÇΓöÇ tailwind.config.js Γöé   ΓööΓöÇΓöÇ .env.example Γöé Γö£ΓöÇΓöÇ backend/                          Node.js (Express) REST API Γöé   Γö£ΓöÇΓöÇ src/ Γöé   Γöé   Γö£ΓöÇΓöÇ config/                   DB connection, environment settings Γöé   Γöé   Γö£ΓöÇΓöÇ routes/                   auth, products, sales, purchases, Γöé   Γöé   Γöé                             suppliers, forecast, reports, ai, users Γöé   Γöé   Γö£ΓöÇΓöÇ controllers/              Request handling for each route Γöé   Γöé   Γö£ΓöÇΓöÇ services/                 Business logic (stock, sales, reports) Γöé   Γöé   Γöé   ΓööΓöÇΓöÇ ai/                   aiService.js, prompts/ (OpenAI calls) Γöé   Γöé   Γö£ΓöÇΓöÇ models/                   Database queries / models Γöé   Γöé   Γö£ΓöÇΓöÇ middleware/               JWT auth, role check, validation, errors Γöé   Γöé   Γö£ΓöÇΓöÇ jobs/                     Scheduled nightly forecast job Γöé   Γöé   Γö£ΓöÇΓöÇ utils/                    Logger, response helpers Γöé   Γöé   Γö£ΓöÇΓöÇ app.js                    Express app setup Γöé   Γöé   ΓööΓöÇΓöÇ server.js                 Server entry point Γöé   Γö£ΓöÇΓöÇ tests/                        API and unit tests Γöé   Γö£ΓöÇΓöÇ package.json Γöé   ΓööΓöÇΓöÇ .env.example Γöé Γö£ΓöÇΓöÇ forecasting-service/              Python forecasting module Γöé   Γö£ΓöÇΓöÇ app/ Γöé   Γöé   Γö£ΓöÇΓöÇ main.py                   FastAPI entry point Γöé   Γöé   Γö£ΓöÇΓöÇ forecast.py               Moving average / Prophet models Γöé   Γöé   Γö£ΓöÇΓöÇ risk.py                   Days of stock left, risk, reorder quantity Γöé   Γöé   Γö£ΓöÇΓöÇ db.py                     Reads sales, saves forecasts Γöé   Γöé   ΓööΓöÇΓöÇ config.py Γöé   Γö£ΓöÇΓöÇ scripts/ Γöé   Γöé   ΓööΓöÇΓöÇ generate_demo_data.py     Creates synthetic sales data Γöé   Γö£ΓöÇΓöÇ notebooks/                    Model experiments (optional) Γöé   Γö£ΓöÇΓöÇ tests/ Γöé   Γö£ΓöÇΓöÇ requirements.txt Γöé   ΓööΓöÇΓöÇ .env.example Γöé Γö£ΓöÇΓöÇ database/ Γöé   Γö£ΓöÇΓöÇ schema.sql                    All CREATE TABLE statements Γöé   Γö£ΓöÇΓöÇ seed.sql                      Demo categories, products, suppliers Γöé   Γö£ΓöÇΓöÇ migrations/                   Versioned schema changes Γöé   ΓööΓöÇΓöÇ er-diagram.png Γöé ΓööΓöÇΓöÇ .github/ Γö£ΓöÇΓöÇ workflows/ci.yml              Lint and tests on every push / PR ΓööΓöÇΓöÇ pull_request_template.md ```  ### Folder Overview  | Folder | Purpose | |--------|---------| | `frontend/` | React.js user interface: dashboard, forms, charts, AI chat | | `backend/` | Express REST API: authentication, CRUD, stock logic, reports, AI calls | | `forecasting-service/` | Python service for demand forecasting and stock-out risk | | `database/` | PostgreSQL schema, seed data and migrations | | `docs/` | Proposal, SRS, diagrams, API docs and planning notes | | `.github/` | CI workflow and pull request template |  ### How the Parts Connect  ``` React Frontend  ->  Node.js / Express API  ->  PostgreSQL | +->  Python Forecasting Service +->  OpenAI API (AI advice and chat) ``` ## ABOUT PROJECT :  The AI Inventory and Sales Forecasting System is a web app that helps small shops manage their stock and sales more smartly. Many shops either overstock, which raises storage costs and causes wastage, or run out of popular items and lose customers. Our system uses AI to study past sales, predict future demand, track stock levels, and suggest how much to reorder. It is made for shop owners and staff of grocery stores, pharmacies, and small wholesalers, where owners use the dashboard for buying decisions and staff handle daily sales and stock entry. Unlike traditional systems that only record current stock and past sales, AI can spot sales patterns and forecast what will be needed next. Tools like Zoho Inventory, inFlow, and Odoo manage stock well but are costly, complex, and weak at demand prediction for tiny shops, while Oracle Supply Chain Planning is too expensive for them. Our project combines inventory management, AI sales forecasting, low stock alerts, and smart reorder advice in one simple platform.
