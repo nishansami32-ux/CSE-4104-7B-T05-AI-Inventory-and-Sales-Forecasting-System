@@ -197,6 +197,72 @@ router.get('/me', auth, ah(async (req, res) => {
   res.json({ user: toPublic(user) });
 }));
 
+// POST /logout - JWT is stateless: the client discards the token.
+router.post('/logout', auth, ah(async (req, res) => {
+  await logActivity({ query }, {
+    companyId: req.user.companyId,
+    userId: req.user.id,
+    action: 'user.logged_out',
+    entity: 'user',
+    entityId: req.user.id,
+  });
+  res.json({ ok: true, message: 'Logged out. Discard the token on the client.' });
+}));
+
+// GET /profile - assignment-style alias of /me
+router.get('/profile', auth, ah(async (req, res) => {
+  const user = await fetchUser(req.user.id);
+  if (!user) throw new HttpError(401, 'Account no longer exists');
+  res.json({ profile: toPublic(user), user: toPublic(user) });
+}));
+
+// PUT/PATCH /profile - update own name, email and avatar colour (tenant scoped)
+const updateProfile = ah(async (req, res) => {
+  const body = z.object({
+    name: z.string().trim().min(2).max(120).optional(),
+    email: z.string().trim().email().max(150).optional(),
+    avatarColor: z.string().trim().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+  }).parse(req.body);
+
+  const sets = [];
+  const values = [req.user.id];
+  const columns = { name: 'name', email: 'email', avatarColor: 'avatar_color' };
+  for (const [key, column] of Object.entries(columns)) {
+    if (body[key] !== undefined) {
+      values.push(key === 'email' ? body[key].toLowerCase() : body[key]);
+      sets.push(`${column} = $${values.length}`);
+    }
+  }
+  if (!sets.length) throw new HttpError(400, 'No profile fields to update');
+
+  if (body.email !== undefined) {
+    const clash = await query(
+      'select 1 from users where lower(email) = lower($1) and id <> $2',
+      [body.email, req.user.id],
+    );
+    if (clash.rowCount) throw new HttpError(409, 'Email is already in use');
+  }
+
+  values.push(req.user.companyId);
+  await query(
+    `update users set ${sets.join(', ')} where id = $1 and company_id = $${values.length}`,
+    values,
+  );
+
+  const user = await fetchUser(req.user.id);
+  await logActivity({ query }, {
+    companyId: req.user.companyId,
+    userId: req.user.id,
+    action: 'user.profile_updated',
+    entity: 'user',
+    entityId: req.user.id,
+    meta: { fields: Object.keys(body) },
+  });
+  res.json({ profile: toPublic(user), user: toPublic(user) });
+});
+router.put('/profile', auth, updateProfile);
+router.patch('/profile', auth, updateProfile);
+
 router.post('/password', auth, ah(async (req, res) => {
   const body = z.object({
     currentPassword: z.string().min(1),
