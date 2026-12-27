@@ -155,3 +155,32 @@ React Frontend  ->  Node.js / Express API  ->  PostgreSQL
 ## ABOUT PROJECT :
 
 The AI Inventory and Sales Forecasting System is a web app that helps small shops manage their stock and sales more smartly. Many shops either overstock, which raises storage costs and causes wastage, or run out of popular items and lose customers. Our system uses AI to study past sales, predict future demand, track stock levels, and suggest how much to reorder. It is made for shop owners and staff of grocery stores, pharmacies, and small wholesalers, where owners use the dashboard for buying decisions and staff handle daily sales and stock entry. Unlike traditional systems that only record current stock and past sales, AI can spot sales patterns and forecast what will be needed next. Tools like Zoho Inventory, inFlow, and Odoo manage stock well but are costly, complex, and weak at demand prediction for tiny shops, while Oracle Supply Chain Planning is too expensive for them. Our project combines inventory management, AI sales forecasting, low stock alerts, and smart reorder advice in one simple platform.
+
+---
+
+## Veltory - Project Setup & Resources
+
+**Brand:** Veltory - *Intelligent Inventory. Smarter Business.*
+
+- Live web app: https://veltory.vercel.app
+- Live API: https://veltory-api.onrender.com/api
+- Demo login: `admin@veltory.app` / `Admin@123`
+
+### Local setup
+
+```powershell
+npm install
+copy backend\.env.example backend\.env
+# set DATABASE_URL, JWT_SECRET and JOB_SECRET in backend/.env
+npm run db:setup
+npm run dev
+```
+
+The frontend runs at http://localhost:5173 and the API at http://localhost:4000/api.
+
+### API and design references
+
+- Postman collection: `postman/CSE4104-7B-T05_APICollection.json`
+- ER diagram (draw.io): `docs/diagrams/CSE4104-7B-T05_DatabaseDesign.drawio`
+- Database schema and demo seed: `database/schema.sql`, `database/seed.sql`
+- Weekly development plan: `docs/planning/DEVELOPMENT_PLAN.md`
