@@ -1,94 +1,147 @@
-import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { UserPlus } from 'lucide-react'
-import toast from 'react-hot-toast'
-import { useAuth } from '../contexts/AuthContext'
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, Building2, Eye, EyeOff, Loader2, Lock, Mail, User } from 'lucide-react';
+import AuthShell from '../components/AuthShell.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
+import { useI18n } from '../context/I18nContext.jsx';
 
 export default function Register() {
-  const [form, setForm] = useState({
-    companyName: '', companyId: '', name: '', email: '', password: '', phone: ''
-  })
-  const [loading, setLoading] = useState(false)
-  const { register } = useAuth()
-  const navigate = useNavigate()
+  const { register } = useAuth();
+  const { t } = useI18n();
+  const navigate = useNavigate();
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+  const [form, setForm] = useState({ companyName: '', name: '', email: '', password: '' });
+  const [showPassword, setShowPassword] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setLoading(true)
+  const update = (field) => (event) => setForm((current) => ({ ...current, [field]: event.target.value }));
+
+  const submit = async (event) => {
+    event.preventDefault();
+    setBusy(true);
+    setError('');
     try {
-      await register(form)
-      toast.success('Company registered successfully!')
-      navigate('/')
+      await register({
+        companyName: form.companyName.trim(),
+        name: form.name.trim(),
+        email: form.email.trim(),
+        password: form.password,
+      });
+      navigate('/dashboard');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Registration failed')
+      setError(err.message);
     } finally {
-      setLoading(false)
+      setBusy(false);
     }
-  }
+  };
 
   return (
-    <div className="min-h-screen bg-blueprint-grid bg-grainy flex items-center justify-center p-4 relative overflow-hidden">
-      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-teal-500/20 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl" />
+    <AuthShell>
+      <div>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-indigo-300/80">
+          {t('auth.accountCreated')}
+        </p>
+        <h2 className="mt-2 font-display text-2xl font-bold tracking-tight">{t('auth.createAccount')}</h2>
+        <p className="mt-1.5 text-sm muted">{t('auth.createSub')}</p>
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-lg relative z-10"
-      >
-        <div className="glass-strong rounded-3xl p-8 shadow-glow">
-          <div className="text-center mb-6">
-            <img src="/logo.png" alt="Veltory" className="h-14 mx-auto mb-3" />
-            <h1 className="text-2xl font-bold text-white">Create Your Company</h1>
-            <p className="text-slate-400 text-sm">Start managing inventory smarter</p>
-          </div>
-
-          <form onSubmit={handleSubmit} className="space-y-3">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">Company Name *</label>
-                <input name="companyName" value={form.companyName} onChange={handleChange} className="input-field bg-slate-900/50 border-slate-700 text-white text-sm" required />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">Company ID *</label>
-                <input name="companyId" value={form.companyId} onChange={handleChange} className="input-field bg-slate-900/50 border-slate-700 text-white text-sm" placeholder="unique-id" required />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-slate-400 mb-1">Your Name *</label>
-              <input name="name" value={form.name} onChange={handleChange} className="input-field bg-slate-900/50 border-slate-700 text-white text-sm" required />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">Email *</label>
-                <input type="email" name="email" value={form.email} onChange={handleChange} className="input-field bg-slate-900/50 border-slate-700 text-white text-sm" required />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">Phone</label>
-                <input name="phone" value={form.phone} onChange={handleChange} className="input-field bg-slate-900/50 border-slate-700 text-white text-sm" />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-slate-400 mb-1">Password *</label>
-              <input type="password" name="password" value={form.password} onChange={handleChange} className="input-field bg-slate-900/50 border-slate-700 text-white text-sm" required minLength={6} />
-            </div>
-
-            <button type="submit" disabled={loading} className="btn-primary w-full flex items-center justify-center gap-2 mt-4">
-              {loading ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <><UserPlus size={18} /> Create Account</>}
-            </button>
-          </form>
-
-          <p className="mt-5 text-center text-slate-400 text-sm">
-            Already have an account? <Link to="/login" className="text-teal-400 hover:text-teal-300 font-medium">Login</Link>
-          </p>
+      {error && (
+        <div className="mt-5 rounded-xl border border-rose-400/25 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-200">
+          {error}
         </div>
-      </motion.div>
-    </div>
-  )
+      )}
+
+      <form className="mt-6 space-y-4" onSubmit={submit}>
+        <div>
+          <label className="label" htmlFor="companyName">{t('auth.companyName')}</label>
+          <div className="relative">
+            <Building2 size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+            <input
+              id="companyName"
+              required
+              minLength={2}
+              className="input pl-10"
+              placeholder="Rahman General Store"
+              value={form.companyName}
+              onChange={update('companyName')}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="label" htmlFor="name">{t('auth.fullName')}</label>
+          <div className="relative">
+            <User size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+            <input
+              id="name"
+              required
+              minLength={2}
+              className="input pl-10"
+              placeholder="Arif Rahman"
+              value={form.name}
+              onChange={update('name')}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="label" htmlFor="email">{t('auth.email')}</label>
+          <div className="relative">
+            <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+            <input
+              id="email"
+              type="email"
+              required
+              autoComplete="email"
+              className="input pl-10"
+              placeholder="you@company.com"
+              value={form.email}
+              onChange={update('email')}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="label" htmlFor="password">{t('auth.password')}</label>
+          <div className="relative">
+            <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+            <input
+              id="password"
+              type={showPassword ? 'text' : 'password'}
+              required
+              minLength={8}
+              autoComplete="new-password"
+              className="input px-10"
+              placeholder={t('auth.passwordHint')}
+              value={form.password}
+              onChange={update('password')}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((value) => !value)}
+              className="absolute right-2.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-md text-slate-500 transition hover:bg-white/10 hover:text-slate-300"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+            </button>
+          </div>
+          <p className="mt-1.5 text-[10px] muted">{t('auth.passwordHint')}</p>
+        </div>
+
+        <button type="submit" className="btn btn-primary w-full" disabled={busy}>
+          {busy ? <Loader2 size={16} className="animate-spin" /> : null}
+          {busy ? t('common.saving') : t('auth.signUp')}
+          {!busy && <ArrowRight size={16} />}
+        </button>
+      </form>
+
+      <p className="mt-6 text-center text-xs muted">
+        {t('auth.haveAccount')}{' '}
+        <Link to="/login" className="font-semibold text-indigo-300 underline-offset-4 hover:underline">
+          {t('auth.signIn')}
+        </Link>
+      </p>
+    </AuthShell>
+  );
 }

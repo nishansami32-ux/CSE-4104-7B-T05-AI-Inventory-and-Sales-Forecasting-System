@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Veltory">
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123a72"/>
+      <stop offset="1" stop-color="#0a1f44"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a3f78"/>
+      <stop offset="0.55" stop-color="#0d7490"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0e7490"/>
+      <stop offset="0.5" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#28d394"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#ffffff"/>
+  <g transform="translate(32 32) scale(0.152) translate(-210 -230)">
+    <path d="M56 92 H158 L260 324 L206 388 Z" fill="url(#navy)"/>
+    <path d="M158 92 L218 92 L276 222 L228 270 Z" fill="url(#blue)" opacity="0.95"/>
+    <path d="M168 384 L224 328 L320 140 L266 118 Z" fill="url(#blue)"/>
+    <path d="M214 330 L300 200 L286 252 L336 210 L364 72 L252 112 L296 140 Z" fill="url(#green)"/>
+  </g>
+</svg>

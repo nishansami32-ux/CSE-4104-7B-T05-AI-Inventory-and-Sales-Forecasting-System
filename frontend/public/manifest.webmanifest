@@ -1,0 +1,31 @@
+{
+  "name": "Veltory — AI Inventory OS",
+  "short_name": "Veltory",
+  "description": "AI inventory, POS and demand forecasting for small businesses.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#05070f",
+  "theme_color": "#05070f",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "New sale", "url": "/pos" },
+    { "name": "Products", "url": "/products" },
+    { "name": "AI assistant", "url": "/assistant" }
+  ]
+}

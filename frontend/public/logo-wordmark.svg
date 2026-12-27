@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 300" role="img" aria-label="Veltory — Intelligent Inventory. Smarter Business.">
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123a72"/>
+      <stop offset="1" stop-color="#0a1f44"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a3f78"/>
+      <stop offset="0.55" stop-color="#0d7490"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0e7490"/>
+      <stop offset="0.5" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#28d394"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2e8f0"/>
+      <stop offset="0.5" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#e2e8f0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="980" height="300" rx="26" fill="#ffffff"/>
+
+  <g transform="translate(34 36) scale(0.38) translate(-56 -72)">
+    <path d="M56 92 H158 L260 324 L206 388 Z" fill="url(#navy)"/>
+    <path d="M158 92 L218 92 L276 222 L228 270 Z" fill="url(#blue)" opacity="0.95"/>
+    <path d="M168 384 L224 328 L320 140 L266 118 Z" fill="url(#blue)"/>
+    <path d="M214 330 L300 200 L286 252 L336 210 L364 72 L252 112 L296 140 Z" fill="url(#green)"/>
+  </g>
+
+  <rect x="192" y="66" width="3" height="118" rx="1.5" fill="#cbd5e1"/>
+
+  <text x="228" y="166" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="132" font-weight="800" letter-spacing="-4" fill="#0b2d5c">Veltory</text>
+
+  <text x="230" y="226" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="600" fill="#1e3a5f">Intelligent Inventory. <tspan fill="#059669" font-weight="700">Smarter Business.</tspan></text>
+
+  <rect x="230" y="244" width="624" height="5" rx="2.5" fill="url(#rule)"/>
+</svg>
