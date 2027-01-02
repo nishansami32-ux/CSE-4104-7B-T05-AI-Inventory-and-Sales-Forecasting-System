@@ -6,10 +6,10 @@ This document describes the AI features added to the project (demand forecasting
 
 | Path | Purpose |
 |---|---|
-| `forecasting-service/app/main.py` | FastAPI service: `GET /health`, `POST /forecast` |
-| `forecasting-service/app/forecast.py` | Demand forecasting model: Holt-Winters (statsmodels) with a seasonal moving-average fallback |
-| `forecasting-service/requirements.txt` | Python dependencies (fastapi, uvicorn, pandas, numpy, statsmodels, pydantic) |
-| `forecasting-service/package.json` | npm scripts (`dev`, `start`, `install:deps`) |
+| `ai/forecasting-service/app/main.py` | FastAPI service: `GET /health`, `POST /forecast` |
+| `ai/forecasting-service/app/forecast.py` | Demand forecasting model: Holt-Winters (statsmodels) with a seasonal moving-average fallback |
+| `ai/forecasting-service/requirements.txt` | Python dependencies (fastapi, uvicorn, pandas, numpy, statsmodels, pydantic) |
+| `ai/forecasting-service/package.json` | npm scripts (`dev`, `start`, `install:deps`) |
 | `backend/src/routes/ai.js` | AI API routes: `POST /api/ai/chat`, `GET /api/ai/insights`, `GET /api/ai/forecast/:productId` |
 | `backend/src/services/ai.js` | AI chat service: OpenAI (optional) with rule-based fallback, weekly AI narrative |
 | `backend/src/services/forecast.js` | Calls the Python forecast service with a Node fallback forecast |
@@ -27,7 +27,7 @@ This document describes the AI features added to the project (demand forecasting
 ## Run the Python forecasting service
 
 ```powershell
-cd forecasting-service
+cd ai/forecasting-service
 python -m pip install -r requirements.txt
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
@@ -35,7 +35,7 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 or with npm scripts:
 
 ```powershell
-cd forecasting-service
+cd ai/forecasting-service
 npm run install:deps
 npm run dev
 ```
