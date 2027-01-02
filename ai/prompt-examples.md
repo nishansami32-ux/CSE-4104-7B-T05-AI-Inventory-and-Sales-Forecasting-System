@@ -1,4 +1,4 @@
-# Veltory AI — Prompt Examples
+# Veltory AI - Prompt Examples
 
 The Veltory Assistant accepts natural-language questions about stock, expiry,
 margins, sales and dead stock. The same prompts are available as quick chips
@@ -20,7 +20,7 @@ Example response shape:
 
 ```json
 {
-  "answer": "**3 product(s) need attention:** ...",
+  "answer": "<AI assistant answer generated from current inventory data>",
   "source": "rules",
   "suggestions": [
     "What should I reorder this week?",
@@ -33,7 +33,7 @@ Example response shape:
 
 When `OPENAI_API_KEY` is configured, the assistant can use the configured
 OpenAI model. Without a key, it uses the deterministic rule-based fallback
-(`source: "rules"`), so the demo works offline.
+(`source: "rules"`), so the feature works offline.
 
 ## Suggested prompts
 
@@ -44,19 +44,13 @@ OpenAI model. Without a key, it uses the deterministic rule-based fallback
 | **What are my top sellers?** | Best-selling products ranked by revenue or units over the last 30 days. |
 | **How much capital is stuck in dead stock?** | Total value tied up in products with no recent sales, plus the affected products. |
 
-## Example flow (demo data)
+## How prompts are handled
 
-1. User: `What should I reorder this week?`
-   - Assistant lists the low-stock products, e.g. Bluetooth Earbuds (0 left,
-     reorder at 4 -> order 8 pcs), Sparkling Water 500ml (order 48 pcs) and
-     Greek Yogurt 400g (order 24 pcs).
-2. User: `Which products expire soon?`
-   - Assistant flags batches expiring within 30 days and suggests a discount,
-     e.g. Oat Energy Bar — 23 units, 25 days left -> suggest 8% off.
-3. User: `What are my top sellers?`
-   - Assistant summarises the top products by revenue for the last 30 days.
-4. User: `How much capital is stuck in dead stock?`
-   - Assistant reports the dead-stock value and the products responsible.
+- The backend builds a company snapshot from the current database state.
+- The assistant answers using live inventory and sales data, not hardcoded
+  values.
+- Answers follow the user's question, and off-topic messages receive a polite
+  fallback response.
 
 ## Voice input
 
